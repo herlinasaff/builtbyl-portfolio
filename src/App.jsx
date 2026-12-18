@@ -163,19 +163,17 @@ function PixelCatSVG({ className = 'w-11 h-11', facing = 'right', knockedOut = f
   );
 }
 
-function PixelLogSVG({ className = 'w-11 h-7' }) {
+function PixelLogSVG({ className = 'w-8 h-6' }) {
   return (
-    <svg viewBox="0 0 18 10" shapeRendering="crispEdges" className={className} aria-hidden="true">
+    <svg viewBox="0 0 12 9" shapeRendering="crispEdges" className={className} aria-hidden="true">
       {/* Main Bark */}
-      <rect x="1" y="2" width="13" height="7" fill="#7C4A21" />
-      <rect x="1" y="2" width="13" height="2" fill="#9A6132" />
-      <rect x="3" y="5" width="4" height="1" fill="#593213" />
-      <rect x="8" y="7" width="4" height="1" fill="#593213" />
-      <rect x="2" y="8" width="12" height="1" fill="#46250D" />
+      <rect x="1" y="2" width="7" height="6" fill="#7C4A21" />
+      <rect x="1" y="2" width="7" height="2" fill="#9A6132" />
+      <rect x="2" y="5" width="3" height="1" fill="#593213" />
+      <rect x="2" y="7" width="6" height="1" fill="#46250D" />
       {/* Cut Wood End Ring */}
-      <rect x="13" y="2" width="4" height="7" fill="#DFB27C" />
-      <rect x="14" y="3" width="2" height="5" fill="#F2D1A4" />
-      <rect x="14" y="5" width="1" height="1" fill="#9A6132" />
+      <rect x="8" y="2" width="3" height="6" fill="#DFB27C" />
+      <rect x="9" y="3" width="1" height="4" fill="#F2D1A4" />
     </svg>
   );
 }
@@ -703,13 +701,36 @@ function TentangSection() {
         }}
       >
         <div
-          className="w-16 h-16 rounded-2xl border-2 flex items-center justify-center shrink-0"
+          className="relative w-24 sm:w-28 aspect-[3/4] rounded-2xl border flex items-center justify-center shrink-0 overflow-hidden shadow-sm"
           style={{
-            borderColor: 'var(--b)',
-            background: 'color-mix(in srgb, var(--b) 12%, var(--bg2))',
+            borderColor: 'color-mix(in srgb, var(--b) 25%, var(--line))',
+            background: 'color-mix(in srgb, var(--bg2) 60%, transparent)',
           }}
         >
-          <PixelCatSVG className="w-12 h-12" />
+          {PROFILE.photo ? (
+            <>
+              <img
+                src={PROFILE.photo}
+                alt={`Foto ${PROFILE.name}`}
+                decoding="async"
+                className="w-full h-full object-cover object-top block"
+                style={{ imageRendering: 'auto' }}
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none';
+                }}
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-2xl"
+                style={{
+                  boxShadow: 'inset 0 0 14px color-mix(in srgb, var(--bg) 35%, transparent)',
+                  background: 'linear-gradient(to top, color-mix(in srgb, var(--bg) 28%, transparent) 0%, transparent 28%)',
+                }}
+              />
+            </>
+          ) : (
+            <PixelCatSVG className="w-12 h-12" />
+          )}
         </div>
         <div className="space-y-1.5 flex-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2">
@@ -958,7 +979,7 @@ function ProyekSection({
                   <Code2 className="w-3.5 h-3.5" />
                   <span>Sudut Engineer</span>
                 </button>
-                {(selectedProjectObj.id === 'ruteku' || selectedProjectObj.id === 'simatu') && (
+                {(selectedProjectObj.deliverables?.liveUrl || selectedProjectObj.deliverables?.repoUrl) && (
                   <button
                     type="button"
                     onClick={() => openProjectModal(selectedProjectObj, 'demo')}
@@ -972,14 +993,16 @@ function ProyekSection({
                     <span>Uji Fitur</span>
                   </button>
                 )}
-                <button
-                  type="button"
-                  onClick={() => openProjectModal(selectedProjectObj, 'gallery')}
-                  className="ghost !py-1.5 !px-3 text-xs font-semibold inline-flex items-center gap-1.5"
-                >
-                  <ImageIcon className="w-3.5 h-3.5" style={{ color: 'var(--b)' }} />
-                  <span>Lampiran</span>
-                </button>
+                {(selectedProjectObj.deliverables?.gallery?.length || 0) > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => openProjectModal(selectedProjectObj, 'gallery')}
+                    className="ghost !py-1.5 !px-3 text-xs font-semibold inline-flex items-center gap-1.5"
+                  >
+                    <ImageIcon className="w-3.5 h-3.5" style={{ color: 'var(--b)' }} />
+                    <span>Lampiran</span>
+                  </button>
+                )}
               </div>
             </div>
           </div>
@@ -995,10 +1018,20 @@ function ProyekSection({
             </div>
             <h3 className="px-font text-xl sm:text-2xl font-bold">Pilih Proyek untuk Dibedah</h3>
           </div>
-          <p className="text-xs sm:text-sm" style={{ color: 'var(--mute)' }}>
-            Klik <strong style={{ color: 'var(--ink)' }}>Bedah Studi Kasus</strong> untuk melihat
-            analisis, teknis, dan lampiran.
-          </p>
+          <div
+            className="text-xs px-3 py-1.5 rounded-lg border inline-flex items-center gap-1.5"
+            style={{
+              borderColor: 'color-mix(in srgb, var(--b) 45%, var(--line))',
+              background: 'color-mix(in srgb, var(--b) 10%, var(--bg2))',
+              color: 'var(--ink)',
+            }}
+          >
+            <Zap className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--b)' }} />
+            <span>
+              Klik <strong style={{ color: 'var(--b)' }}>Bedah Studi Kasus</strong> untuk melihat
+              detail analisis, teknis &amp; lampiran.
+            </span>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2.5">
@@ -1081,8 +1114,6 @@ function ProyekSection({
               s.toLowerCase().includes(selectedSkill.toLowerCase().split(' ')[0])
             );
           const isDimmed = !selected && Boolean(selectedSkill && !isSkillFit);
-          const isSpanFull =
-            listIdx === sortedProjects.length - 1 && sortedProjects.length % 2 === 1;
           const shortStatus = PROJECT_SHORT_STATUS[proj.id] || 'Selesai';
 
           const handleProjectMouseMove = (e) => {
@@ -1118,8 +1149,8 @@ function ProyekSection({
               onMouseMove={handleProjectMouseMove}
               onMouseLeave={handleProjectMouseLeave}
               className={`class-loadout-card panel-box p-4 sm:p-5 text-left cursor-pointer flex flex-col justify-between gap-3.5 ${
-                isSpanFull ? 'md:col-span-2' : ''
-              } ${selected ? 'is-selected' : ''} ${isDimmed ? 'opacity-65 hover:opacity-100' : ''}`}
+                selected ? 'is-selected' : ''
+              } ${isDimmed ? 'opacity-65 hover:opacity-100' : ''}`}
               style={{
                 '--cgx': `${activeTilt ? activeTilt.gx : 50}%`,
                 '--cgy': `${activeTilt ? activeTilt.gy : 50}%`,
@@ -1274,7 +1305,7 @@ function ProyekSection({
                 }}
               >
                 {(() => {
-                  const hasProjectTryout = proj.id === 'ruteku' || proj.id === 'simatu';
+                  const hasProjectTryout = Boolean(proj.deliverables?.liveUrl || proj.deliverables?.repoUrl);
                   return (
                     <div className="flex flex-wrap items-center gap-2">
                       <button
@@ -1308,22 +1339,24 @@ function ProyekSection({
                         </button>
                       )}
 
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          openProjectModal(proj, 'gallery');
-                        }}
-                        className="rounded-xl px-3 py-2 border text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-all hover:border-[var(--a)] active:scale-95"
-                        style={{
-                          borderColor: 'var(--line)',
-                          background: 'var(--bg)',
-                          color: 'var(--ink)',
-                        }}
-                      >
-                        <ImageIcon className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--a)' }} />
-                        <span>Lampiran ({proj.deliverables?.gallery?.length || 0})</span>
-                      </button>
+                      {(proj.deliverables?.gallery?.length || 0) > 0 && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            openProjectModal(proj, 'gallery');
+                          }}
+                          className="rounded-xl px-3 py-2 border text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-all hover:border-[var(--a)] active:scale-95"
+                          style={{
+                            borderColor: 'var(--line)',
+                            background: 'var(--bg)',
+                            color: 'var(--ink)',
+                          }}
+                        >
+                          <ImageIcon className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--a)' }} />
+                          <span>Lampiran ({proj.deliverables?.gallery?.length || 0})</span>
+                        </button>
+                      )}
                     </div>
                   );
                 })()}
@@ -1352,7 +1385,7 @@ function SkillSection({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs sm:text-sm" style={{ color: 'var(--mute)' }}>
-          Klik salah satu keahlian untuk menyorot proyek terkait pada bagian{' '}
+          Klik keahlian untuk menyorot proyek terkait di bagian{' '}
           <strong style={{ color: 'var(--ink)' }}>Proyek</strong>.
         </p>
 
@@ -2044,7 +2077,9 @@ function ProjectModal({
     gallery: [],
   };
 
-  const hasTryout = activeProject.id === 'ruteku' || activeProject.id === 'simatu';
+  const hasTryout = Boolean(deliverables.liveUrl || deliverables.repoUrl);
+
+  const hasGallery = gallery.length > 0;
 
   const tabs = [
     { id: 'analyst', label: 'Analyst', icon: BookOpen, accent: 'var(--b)', activeText: '#0F0E24', checked: viewedPerspectives.analyst },
@@ -2052,7 +2087,9 @@ function ProjectModal({
     ...(hasTryout
       ? [{ id: 'demo', label: 'Uji Fitur', icon: Zap, accent: 'var(--b)', activeText: '#0F0E24', checked: false }]
       : []),
-    { id: 'gallery', label: `Lampiran (${gallery.length})`, icon: ImageIcon, accent: 'var(--a)', activeText: '#FFFFFF', checked: false },
+    ...(hasGallery
+      ? [{ id: 'gallery', label: `Lampiran (${gallery.length})`, icon: ImageIcon, accent: 'var(--a)', activeText: '#FFFFFF', checked: false }]
+      : []),
   ];
 
   const lightboxItem = lightboxIdx !== null ? gallery[lightboxIdx] : null;
@@ -2108,7 +2145,7 @@ function ProjectModal({
         <div
           role="tablist"
           aria-label="Navigasi detail studi kasus"
-          className={`grid ${hasTryout ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3'} gap-1.5 p-1.5 rounded-xl border`}
+          className={`grid ${tabs.length >= 4 ? 'grid-cols-2 sm:grid-cols-4' : tabs.length === 3 ? 'grid-cols-3' : 'grid-cols-2'} gap-1.5 p-1.5 rounded-xl border`}
           style={{ borderColor: 'var(--line)', background: 'var(--bg)' }}
         >
           {tabs.map((tab) => {
@@ -2135,7 +2172,7 @@ function ProjectModal({
           })}
         </div>
 
-        <div className="min-h-[250px]">
+        <div>
           {/* TAB 1 & 2: ANALYST / ENGINEER */}
           {(projectPerspective === 'analyst' || projectPerspective === 'engineer') && (
             <div className="space-y-2.5 screen-fade">
@@ -2164,7 +2201,7 @@ function ProjectModal({
             </div>
           )}
 
-          {/* TAB 3: TAUTAN UJI FITUR LANGSUNG (HANYA RUTEKU & SIMATU) */}
+          {/* TAB 3: TAUTAN UJI FITUR LANGSUNG */}
           {hasTryout && projectPerspective === 'demo' && (
             <div className="space-y-3 screen-fade">
               <div
@@ -2175,36 +2212,46 @@ function ProjectModal({
                   <Zap className="w-3.5 h-3.5" />
                   <span>TAUTAN UJI FITUR // {deliverables.demoTitle}</span>
                 </div>
-                <p className="text-xs sm:text-sm leading-relaxed" style={{ color: 'var(--mute)' }}>
+                <p className="text-xs sm:text-sm leading-relaxed whitespace-pre-line" style={{ color: 'var(--mute)' }}>
                   {deliverables.demoSubtitle}
                 </p>
 
-                {deliverables.liveUrl ? (
-                  <div className="pt-1 flex flex-wrap items-center gap-2.5">
-                    <a
-                      href={deliverables.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="btn px-4 py-2.5 text-xs sm:text-sm inline-flex items-center gap-2"
-                    >
-                      <span>Buka Aplikasi Live</span>
-                      <ArrowUpRight className="w-4 h-4" />
-                    </a>
-                    <span className="text-[11px] font-mono break-all" style={{ color: 'var(--mute)' }}>
-                      {deliverables.liveUrl}
-                    </span>
-                  </div>
-                ) : (
-                  <div
-                    className="rounded-lg border border-dashed px-3.5 py-2.5 text-xs"
-                    style={{ borderColor: 'var(--line)', background: 'var(--bg2)', color: 'var(--mute)' }}
-                  >
-                    Tautan live app belum ditambahkan. Isi{' '}
-                    <code className="font-mono">deliverables.liveUrl</code> pada proyek{' '}
-                    <code className="font-mono">{activeProject.id}</code> di{' '}
-                    <code className="font-mono">src/content.js</code> agar tombol langsung mengarah ke aplikasi.
-                  </div>
-                )}
+                <div className="pt-1 flex flex-col gap-2.5">
+                  {deliverables.liveUrl && (
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <a
+                        href={deliverables.liveUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="btn px-4 py-2.5 text-xs sm:text-sm inline-flex items-center gap-2"
+                      >
+                        <span>Buka Aplikasi Live</span>
+                        <ArrowUpRight className="w-4 h-4" />
+                      </a>
+                      <span className="text-[11px] font-mono break-all" style={{ color: 'var(--mute)' }}>
+                        {deliverables.liveUrl}
+                      </span>
+                    </div>
+                  )}
+
+                  {deliverables.repoUrl && (
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <a
+                        href={deliverables.repoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="ghost px-4 py-2 text-xs sm:text-sm font-semibold inline-flex items-center gap-2"
+                      >
+                        <GithubIcon className="w-4 h-4" />
+                        <span>Repositori</span>
+                        <ArrowUpRight className="w-4 h-4" />
+                      </a>
+                      <span className="text-[11px] font-mono break-all" style={{ color: 'var(--mute)' }}>
+                        {deliverables.repoUrl}
+                      </span>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           )}
@@ -2216,35 +2263,9 @@ function ProjectModal({
                 <div className="px-font text-xs uppercase tracking-wider" style={{ color: 'var(--a)' }}>
                   LAMPIRAN HASIL PROYEK ({gallery.length} ARTEFAK)
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  {deliverables.liveUrl && (
-                    <a
-                      href={deliverables.liveUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="ghost !py-1 !px-2.5 text-[11px] font-semibold inline-flex items-center gap-1"
-                      style={{ borderColor: 'var(--b)', color: 'var(--b)' }}
-                    >
-                      <span>Buka Live Demo</span>
-                      <ArrowUpRight className="w-3 h-3" />
-                    </a>
-                  )}
-                  {deliverables.repoUrl && (
-                    <a
-                      href={deliverables.repoUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="ghost !py-1 !px-2.5 text-[11px] font-semibold inline-flex items-center gap-1"
-                    >
-                      <GithubIcon className="w-3 h-3" />
-                      <span>Repositori</span>
-                      <ArrowUpRight className="w-3 h-3" />
-                    </a>
-                  )}
-                </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div className={`grid grid-cols-1 ${gallery.length > 1 ? 'sm:grid-cols-2' : ''} gap-3.5 items-start`}>
                 {gallery.map((item, idx) => {
                   const hasImg = isImageValid(item);
                   return (
@@ -2258,13 +2279,16 @@ function ProjectModal({
                       className="deliverable-shot-card group rounded-2xl border overflow-hidden text-left flex flex-col"
                       style={{ borderColor: 'var(--line)', background: 'var(--bg)' }}
                     >
-                      <div className="relative aspect-[16/10] w-full overflow-hidden border-b" style={{ borderColor: 'var(--line)' }}>
+                      <div
+                        className="relative aspect-[16/10] w-full overflow-hidden border-b"
+                        style={{ borderColor: 'var(--line)', background: hasImg ? 'var(--bg2)' : undefined }}
+                      >
                         {hasImg ? (
                           <img
                             src={item.image}
                             alt={item.title}
                             onError={() => setFailedImages((prev) => ({ ...prev, [item.id]: true }))}
-                            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                            className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
                           />
                         ) : (
                           <ProjectBlueprintPreview kind={item.previewKind} />
@@ -2606,7 +2630,7 @@ export default function App() {
   const [runnerCleared, setRunnerCleared] = useState(false);
   const [runnerGameOver, setRunnerGameOver] = useState(false);
   const [runnerHint, setRunnerHint] = useState(
-    'Klik area lintasan, tekan Spasi / Panah Atas, atau tombol Lompat saat mendekati batang kayu!'
+    'Tekan Spasi atau klik area lintasan untuk melompat!'
   );
   const runnerJumpRef = useRef({ active: false, vel: 0, y: 0 });
   const runnerXRef = useRef(8);
@@ -2822,33 +2846,13 @@ export default function App() {
 
   const handleDownloadCV = useCallback(() => {
     playSfx('chime');
-    const cvContent = [
-      `CURRICULUM VITAE - ${PROFILE.name.toUpperCase()}`,
-      `${PROFILE.role}`,
-      `${PROFILE.university} | ${PROFILE.major} (${PROFILE.period}) | IPK: ${PROFILE.gpa}`,
-      `Domisili: ${PROFILE.location}`,
-      `Email: ${PROFILE.email} | LinkedIn: ${PROFILE.linkedin}`,
-      `GitHub: ${PROFILE.github}`,
-      '',
-      'RINGKASAN PROFIL:',
-      PROFILE.summary,
-      '',
-      'PROYEK UTAMA:',
-      ...PROJECTS.map((p, idx) => `${idx + 1}. ${p.title} (${p.role}) - ${p.summary}`),
-    ].join('\n');
-
-    try {
-      const blob = new Blob([cvContent], { type: 'text/plain;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'CV_Ringkas_Herlina_Safitri_BuiltByL.txt';
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Ringkasan CV diunduh! (Siap ditautkan ke PDF resmi Anda)');
-    } catch {
-      showToast('Siap ditautkan ke file PDF CV resmi Anda.');
-    }
+    const a = document.createElement('a');
+    a.href = PROFILE.cvUrl || '/CV_Herlina_Safitri.pdf';
+    a.download = 'CV_Herlina_Safitri.pdf';
+    a.target = '_blank';
+    a.rel = 'noreferrer';
+    a.click();
+    showToast('Mengunduh CV resmi (PDF)...');
   }, [playSfx, showToast]);
 
   /* --------------------------------------------------------------------------
@@ -2943,7 +2947,7 @@ export default function App() {
     setRunnerCleared(false);
     setRunnerGameOver(false);
     setRunnerHint(
-      'Klik area lintasan, tekan Spasi / Panah Atas, atau tombol Lompat saat mendekati batang kayu!'
+      'Tekan Spasi atau klik area lintasan untuk melompat!'
     );
     setScreen('runner');
   }, [playSfx]);
@@ -3065,7 +3069,7 @@ export default function App() {
       }
 
       const x = runnerXRef.current;
-      if (x >= 48 && x <= 55.5 && j.y < 24 && !trippedThisPassRef.current) {
+      if (x >= 50 && x <= 54 && j.y < 18 && !trippedThisPassRef.current) {
         trippedThisPassRef.current = true;
         runnerTripsRef.current += 1;
         setRunnerTrips(runnerTripsRef.current);
@@ -3708,37 +3712,19 @@ export default function App() {
                   </a>
                 </div>
 
-                <p className="text-xs" style={{ color: 'var(--mute)' }}>
-                  Tekan{' '}
-                  <kbd
-                    className="px-1.5 py-0.5 rounded border text-[11px]"
-                    style={{ borderColor: 'var(--line)', background: 'var(--bg)' }}
-                  >
-                    Enter
-                  </kbd>{' '}
-                  untuk memulai · Langit berubah sesuai mode{' '}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      playSfx('chime');
-                      setTheme((t) => (t === 'dark' ? 'light' : 'dark'));
-                    }}
-                    className="underline font-medium inline-flex items-center gap-1 align-middle"
-                    style={{ color: 'var(--b)' }}
-                  >
-                    {theme === 'dark' ? (
-                      <>
-                        <span>Siang</span>
-                        <Sun className="w-3.5 h-3.5 shrink-0" />
-                      </>
-                    ) : (
-                      <>
-                        <span>Malam</span>
-                        <Moon className="w-3.5 h-3.5 shrink-0" />
-                      </>
-                    )}
-                  </button>
-                </p>
+                <div
+                  className="text-xs px-3 py-1.5 rounded-lg border inline-flex items-center gap-1.5"
+                  style={{
+                    borderColor: 'color-mix(in srgb, var(--b) 40%, var(--line))',
+                    background: 'color-mix(in srgb, var(--b) 10%, var(--bg))',
+                    color: 'var(--ink)',
+                  }}
+                >
+                  <Zap className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--b)' }} />
+                  <span>
+                    Buru-buru? Pilih <strong style={{ color: 'var(--b)' }}>Mode Cepat</strong> untuk melihat ringkasan dalam 1 halaman.
+                  </span>
+                </div>
               </div>
             </section>
 
@@ -3780,7 +3766,7 @@ export default function App() {
                 >
                   PETA PETUALANGAN · LOMPAT LANGSUNG KE STAGE
                 </span>
-                <span style={{ color: 'var(--mute)' }}>Klik salah satu pos untuk inspeksi instan</span>
+                <span style={{ color: 'var(--mute)' }}>Lompat langsung ke bagian yang diinginkan</span>
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
                 {STAGES.map((st, idx) => (
@@ -3818,10 +3804,36 @@ export default function App() {
             <section className="panel-box p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3.5 min-w-0">
                 <div
-                  className="w-14 h-14 rounded-2xl border-2 flex items-center justify-center shrink-0"
-                  style={{ borderColor: 'var(--b)', background: 'var(--bg)' }}
+                  className="relative w-14 sm:w-16 aspect-[3/4] rounded-2xl border flex items-center justify-center shrink-0 overflow-hidden shadow-sm"
+                  style={{
+                    borderColor: 'color-mix(in srgb, var(--b) 25%, var(--line))',
+                    background: 'color-mix(in srgb, var(--bg2) 60%, transparent)',
+                  }}
                 >
-                  <PixelCatSVG className="w-10 h-10" />
+                  {PROFILE.photo ? (
+                    <>
+                      <img
+                        src={PROFILE.photo}
+                        alt={`Foto ${PROFILE.name}`}
+                        decoding="async"
+                        className="w-full h-full object-cover object-top block"
+                        style={{ imageRendering: 'auto' }}
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none';
+                        }}
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 rounded-2xl"
+                        style={{
+                          boxShadow: 'inset 0 0 12px color-mix(in srgb, var(--bg) 35%, transparent)',
+                          background: 'linear-gradient(to top, color-mix(in srgb, var(--bg) 28%, transparent) 0%, transparent 28%)',
+                        }}
+                      />
+                    </>
+                  ) : (
+                    <PixelCatSVG className="w-10 h-10" />
+                  )}
                 </div>
                 <div className="min-w-0">
                   <h2 className="px-font text-xl sm:text-2xl font-bold leading-tight truncate">
@@ -3866,9 +3878,17 @@ export default function App() {
                     Pilih Fokus Portofolio
                   </h2>
                 </div>
-                <p className="text-xs sm:text-sm" style={{ color: 'var(--mute)' }}>
-                  Pilih satu peran di bawah untuk menyaring proyek yang relevan, lalu klik mulai.
-                </p>
+                <div
+                  className="text-xs px-3 py-1.5 rounded-lg border inline-flex items-center gap-1.5"
+                  style={{
+                    borderColor: 'color-mix(in srgb, var(--a) 45%, var(--line))',
+                    background: 'color-mix(in srgb, var(--a) 10%, var(--bg2))',
+                    color: 'var(--ink)',
+                  }}
+                >
+                  <strong style={{ color: 'var(--a)' }}>Langkah:</strong>
+                  <span>Pilih 1 peran di bawah, lalu klik Mulai Petualangan.</span>
+                </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -4201,7 +4221,7 @@ export default function App() {
                 <span className="px-font text-[10px] mb-1 px-1.5 py-0.5 rounded bg-black/50 text-[#FDE047]">
                   LOMPAT!
                 </span>
-                <PixelLogSVG className="w-12 h-8" />
+                <PixelLogSVG className="w-8 h-6" />
               </div>
 
               <div
@@ -4458,7 +4478,7 @@ export default function App() {
                     className="absolute bottom-[10px] -translate-x-1/2 opacity-85 pointer-events-none"
                     style={{ left: `${logX}%` }}
                   >
-                    <PixelLogSVG className="w-6 h-4" />
+                    <PixelLogSVG className="w-5 h-4" />
                   </div>
                 ))}
 

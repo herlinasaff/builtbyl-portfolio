@@ -9,10 +9,11 @@
 export const PROFILE = {
   brand: 'BuiltByL',
   name: 'Herlina Safitri',
+  photo: '/projects/PROFILE.png',
   role: 'Fullstack Developer & System Analyst',
   university: 'Universitas Perwira Purbalingga',
   major: 'S1 Informatika (Semester 5)',
-  period: '2024 – Sekarang',
+  period: '2024 – 2028 (Perkiraan Lulus)',
   gpa: '3,79 / 4,00',
   location: 'Purbalingga, Jawa Tengah',
   summary:
@@ -25,11 +26,12 @@ export const PROFILE = {
   linkedinLabel: 'linkedin.com/in/herlinasaff',
   wordpress: 'https://builtbyltools.wordpress.com',
   wordpressLabel: 'builtbyltools.wordpress.com',
+  cvUrl: '/CV_Herlina_Safitri.pdf',
 };
 
 export const HERO_CAT_QUOTES = [
   'Meow! Klik Press Start atau pilih langsung stage di bawah!',
-  'Fun fact: Herlina punya IPK 3,79 & 7 studi kasus nyata ✨',
+  'Fun fact: Herlina punya IPK 3,79 & 7 studi kasus nyata :3',
   'Lagi buru-buru? Coba Mode Cepat untuk lihat semua dalam 1 halaman!',
   'Coba ganti tema Siang ☀️ / Malam 🌙 untuk melihat langit berubah!',
 ];
@@ -126,7 +128,7 @@ export const PROJECTS = [
     categories: ['fs'],
     categoryLabels: ['Fullstack', 'System Analysis'],
     summary:
-      'Sistem kasir (POS) dan manajemen operasional restoran terintegrasi dengan pembagian hak akses berbasis peran (RBAC) serta autentikasi API Laravel Sanctum.',
+      'Sistem kasir (POS) dan manajemen operasional restoran terintegrasi dengan aturan harga/pembayaran dinamis per kategori pembeli, pembagian hak akses berbasis peran (RBAC), serta autentikasi API Laravel Sanctum.',
     stack: ['Laravel', 'Blade', 'PostgreSQL', 'Laravel Sanctum', 'RBAC'],
     stats: [
       { label: 'System Analysis & PRD', val: 94 },
@@ -135,16 +137,17 @@ export const PROJECTS = [
     ],
     status: 'Fondasi & Modul Inti Selesai (Ditangguhkan Klien karena Penyesuaian Anggaran)',
     situation:
-      'Usaha restoran membutuhkan sistem terpusat untuk mengelola transaksi kasir (Point of Sale), pencatatan operasional, serta pembatasan hak akses antar-peran di lapangan.',
+      'Usaha restoran membutuhkan sistem terpusat untuk mengelola transaksi kasir (Point of Sale), pencatatan operasional, pembatasan hak akses antar-peran, serta aturan perhitungan pembayaran yang berbeda untuk tiap kategori pembeli di lapangan.',
     analystView: [
       'Melakukan requirements elicitation langsung bersama pemilik usaha, administrator, dan kepala operasional.',
-      'Menyusun dokumen PRD, rancangan alur sistem (system blueprint), prototipe antarmuka, serta proposal teknis sebagai acuan kerja.',
-      'Memetakan matriks hak akses antar-aktor agar setiap peran hanya mengakses modul yang relevan.',
+      'Menggali dan memetakan aturan bisnis pembayaran tiap produk berdasarkan 3 kategori pelanggan: skema gratis (Rp 0) untuk pelanggan VIP, tambahan biaya Rp2.000 per piring untuk pelanggan Biro/rombongan, serta pembayaran sesuai harga menu bagi pelanggan Umum.',
+      'Menyusun dokumen PRD, rancangan alur sistem (system blueprint), prototipe antarmuka POS (termasuk manajemen shift Siang/Malam dan pengelompokan kategori menu), serta proposal teknis sebagai acuan kerja.',
+      'Memetakan matriks hak akses antar-aktor (Admin, Kasir, dan Pemilik) agar setiap peran hanya mengakses modul yang relevan.',
     ],
     engineerView: [
-      'Merancang skema basis data transaksional menggunakan PostgreSQL.',
-      'Mengembangkan modul inti aplikasi berbasis Laravel dan Blade hingga tahap awal.',
-      'Mengimplementasikan lapisan keamanan RBAC, autentikasi API menggunakan Laravel Sanctum, autentikasi sesi, serta validasi masukan data.',
+      'Merancang skema basis data transaksional menggunakan PostgreSQL yang mendukung kategori pelanggan (Umum, VIP, Biro) serta variasi aturan perhitungan biaya per item/piring.',
+      'Mengembangkan modul inti aplikasi berbasis Laravel dan Blade hingga tahap awal, termasuk antarmuka kasir POS dengan kalkulasi Grand Total otomatis sesuai kategori pelanggan (Umum sesuai harga menu, VIP Rp 0, dan Biro +Rp2.000 × jumlah piring).',
+      'Mengimplementasikan lapisan keamanan RBAC dengan pembatasan menu dinamis per peran (Admin 9 modul, Pemilik 5 modul, Kasir 4 modul), autentikasi API Laravel Sanctum, autentikasi sesi, serta validasi masukan data.',
     ],
     result:
       'Fondasi arsitektur sistem, dokumentasi teknis, dan modul inti berhasil dibangun secara rapi sebelum proyek ditangguhkan secara profesional akibat penyesuaian anggaran dari pihak klien.',
@@ -156,22 +159,76 @@ export const PROJECTS = [
       repoUrl: '',
       gallery: [
         {
-          id: 'pos-ui',
-          tag: 'SCREENSHOT UI',
-          title: 'Antarmuka Kasir POS & Ringkasan Order',
-          caption: 'Modul transaksi kasir harian, keranjang pesanan, perhitungan pajak, dan cetak struk.',
-          image: '',
-          fileHint: 'public/projects/pos-restoran-ui.png',
+          id: 'pos-login',
+          tag: 'AUTENTIKASI',
+          title: 'Halaman Login Berkah Mulia Restaurant Management',
+          caption: 'Gerbang masuk terpusat (Username & Password) menuju sistem kasir dan manajemen restoran berbasis peran.',
+          image: '/projects/login-pos.PNG',
+          fileHint: 'public/projects/login-pos.PNG',
           previewKind: 'pos-ui',
         },
         {
-          id: 'pos-rbac',
-          tag: 'BLUEPRINT RBAC',
-          title: 'Matriks Hak Akses & Arsitektur Sanctum',
-          caption: 'Pemetaan hak akses antar-peran (Owner, Admin, Kasir, Dapur) serta alur autentikasi API.',
-          image: '',
-          fileHint: 'public/projects/pos-restoran-rbac.png',
+          id: 'pos-rbac-admin',
+          tag: 'RBAC · ADMIN',
+          title: 'Hak Akses Peran Admin (9 Modul Lengkap)',
+          caption: 'Akses penuh ke Dashboard, Kasir, Pembelian, Data Pemasok, Inventaris & Stok, Riwayat Penjualan/Pembelian, Biaya Operasional, dan Analitik.',
+          image: '/projects/rbac-admin-pos.PNG',
+          fileHint: 'public/projects/rbac-admin-pos.PNG',
           previewKind: 'pos-rbac',
+        },
+        {
+          id: 'pos-rbac-kasir',
+          tag: 'RBAC · KASIR',
+          title: 'Hak Akses Peran Kasir (4 Modul Operasional)',
+          caption: 'Pembatasan menu khusus operasional harian: Dashboard, Kasir, Riwayat Penjualan, dan Inventaris & Stok.',
+          image: '/projects/rbac-kasir-pos.PNG',
+          fileHint: 'public/projects/rbac-kasir-pos.PNG',
+          previewKind: 'pos-rbac',
+        },
+        {
+          id: 'pos-rbac-pemilik',
+          tag: 'RBAC · PEMILIK',
+          title: 'Hak Akses Peran Pemilik (5 Modul Manajerial)',
+          caption: 'Tampilan khusus pemilik usaha untuk memantau Dashboard, Analitik, Riwayat Penjualan, Riwayat Pembelian, dan Biaya Operasional.',
+          image: '/projects/rbac-pemilik-pos.PNG',
+          fileHint: 'public/projects/rbac-pemilik-pos.PNG',
+          previewKind: 'pos-rbac',
+        },
+        {
+          id: 'pos-kasir-ui',
+          tag: 'ANTARMUKA KASIR',
+          title: 'Antarmuka POS Kasir, Shift & Kategori Menu',
+          caption: 'Tampilan kasir utama dengan keranjang pesanan, pencarian & filter kategori menu (Paket, Prasmanan, Minuman, dll.), pilihan jenis pelanggan, serta indikator Shift Siang/Malam.',
+          image: '/projects/kasir-pos.png',
+          fileHint: 'public/projects/kasir-pos.png',
+          previewKind: 'pos-ui',
+        },
+        {
+          id: 'pos-kasir-umum',
+          tag: 'ATURAN · UMUM',
+          title: 'Perhitungan Transaksi Pelanggan Umum',
+          caption: 'Pesanan 2 item (Subtotal Rp 53.000) pada kategori Umum dikenakan Grand Total Rp 53.000 sesuai harga menu tanpa biaya tambahan.',
+          image: '/projects/kasir-umum.png',
+          fileHint: 'public/projects/kasir-umum.png',
+          previewKind: 'pos-ui',
+        },
+        {
+          id: 'pos-kasir-vip',
+          tag: 'ATURAN · VIP',
+          title: 'Perhitungan Transaksi Pelanggan VIP (Gratis)',
+          caption: 'Dengan item yang sama (Subtotal Rp 53.000), memilih kategori VIP otomatis menerapkan skema gratis sehingga Grand Total menjadi Rp 0.',
+          image: '/projects/kasir-vip.png',
+          fileHint: 'public/projects/kasir-vip.png',
+          previewKind: 'pos-ui',
+        },
+        {
+          id: 'pos-kasir-biro',
+          tag: 'ATURAN · BIRO',
+          title: 'Perhitungan Transaksi Pelanggan Biro (+Rp2.000/Piring)',
+          caption: 'Memilih kategori Biro memunculkan input jumlah piring (2 piring × Rp 2.000 = Rp 4.000), sehingga Grand Total menjadi Rp 57.000.',
+          image: '/projects/kasir-biro.png',
+          fileHint: 'public/projects/kasir-biro.png',
+          previewKind: 'pos-ui',
         },
       ],
     },
@@ -186,7 +243,7 @@ export const PROJECTS = [
     categories: ['fs'],
     categoryLabels: ['Fullstack', 'Frontend'],
     summary:
-      'Aplikasi web penjadwalan kunjungan lapangan lintas sektor dengan pengurutan rute otomatis berdasarkan waktu & lokasi serta pelacakan tiket publik tanpa login.',
+      'Aplikasi web penjadwalan kunjungan lapangan multi-sektor dengan pengurutan rute otomatis berdasarkan waktu & lokasi serta pelacakan tiket publik tanpa login.',
     stack: ['React', 'Node.js', 'Express', 'PostgreSQL', 'Prisma', 'Tailwind CSS', 'JWT'],
     stats: [
       { label: 'Fullstack Web (React + Express)', val: 95 },
@@ -211,29 +268,13 @@ export const PROJECTS = [
     deliverables: {
       demoTitle: 'Tautan Live Aplikasi RuteKu',
       demoSubtitle:
-        'Akses langsung aplikasi RuteKu melalui tautan live demo untuk mencoba alur penjadwalan & pelacakan kunjungan.',
-      liveUrl: '',
-      repoUrl: '',
-      gallery: [
-        {
-          id: 'ruteku-dashboard',
-          tag: 'SCREENSHOT MVP',
-          title: 'Dashboard Penjadwalan & Urutan Rute',
-          caption: 'Tampilan daftar kunjungan lapangan terurut otomatis dengan indikator jadwal & lokasi.',
-          image: '',
-          fileHint: 'public/projects/ruteku-dashboard.png',
-          previewKind: 'ruteku-dashboard',
-        },
-        {
-          id: 'ruteku-ticket',
-          tag: 'PUBLIC TRACKER',
-          title: 'Pelacakan Tiket Klien Tanpa Login + ERD 8 Tabel',
-          caption: 'Klien cukup memasukkan kode tiket untuk memantau progres kunjungan secara real-time.',
-          image: '',
-          fileHint: 'public/projects/ruteku-ticket.png',
-          previewKind: 'ruteku-ticket',
-        },
-      ],
+        'Akses langsung aplikasi RuteKu melalui tautan live demo untuk mencoba alur penjadwalan & pelacakan kunjungan. Gunakan akun testing berikut:\n' +
+        '- Email Admin: admin@ruteku.id, password: admin123\n' +
+        '- Email Petugas: teknisi@ruteku.id, password: teknisi123\n' +
+        '- Kode Cek Status Kunjungan: TKT-35C8FN',
+      liveUrl: 'https://ruteku-project.vercel.app/',
+      repoUrl: 'https://github.com/herlinasaff/SI-KunjunganLapangan',
+      gallery: [],
     },
   },
   {
@@ -272,28 +313,9 @@ export const PROJECTS = [
       demoTitle: 'Mini 8-Bit Soundboard & Kontrol Langit Live',
       demoSubtitle:
         'Uji langsung synthesizer efek suara 8-bit Web Audio API dan ubah suasana Living Pixel Sky di balik modal ini.',
-      liveUrl: '',
-      repoUrl: 'https://github.com/herlinasaff',
-      gallery: [
-        {
-          id: 'builtbyl-sky',
-          tag: 'LIVING PIXEL SKY',
-          title: 'Latar Langit Piksel Adaptif (Siang & Malam)',
-          caption: '3 lapis awan paralaks GPU, bulan/matahari piksel, bintang jatuh, serta kontrol jeda animasi WCAG.',
-          image: '',
-          fileHint: 'public/projects/builtbyl-hero.png',
-          previewKind: 'builtbyl-sky',
-        },
-        {
-          id: 'builtbyl-arch',
-          tag: 'ARSITEKTUR 3 FILE',
-          title: 'Pemisahan Konten, CSS, & Struktur JSX',
-          caption: 'Struktur terpisah (content.js, index.css, App.jsx) yang memudahkan pembaruan konten portofolio.',
-          image: '',
-          fileHint: 'public/projects/builtbyl-arch.png',
-          previewKind: 'builtbyl-arch',
-        },
-      ],
+      liveUrl: 'https://herlinasaff-portfolio.vercel.app/',
+      repoUrl: 'https://github.com/herlinasaff/builtbyl-portfolio',
+      gallery: [],
     },
   },
   {
@@ -318,11 +340,14 @@ export const PROJECTS = [
       'Tim pengembang membutuhkan spesifikasi kebutuhan dan alur kerja sistem yang jernih sebelum memasuki tahap penulisan kode pada dua aplikasi produktivitas mahasiswa.',
     analystView: [
       'Menggali kebutuhan pengguna utama dan memetakan kendala manajemen tenggat waktu (deadline) tugas mahasiswa.',
+      'Menyusun ide pembagian hak akses antar-peran (Admin, Dosen, Mahasiswa) serta struktur master data akademik (mahasiswa, dosen, mata kuliah, fakultas/prodi, semester, dan enrollment).',
+      'Merancang alur pemantauan ketepatan waktu pengumpulan tugas, antrean koreksi dosen, serta skema notifikasi real-time melalui Bot Telegram.',
       'Menyusun system flow serta spesifikasi fungsional sebagai fondasi bagi seluruh anggota tim pengembang.',
       'Menyusun matriks prioritas fitur berdasarkan urgensi dan dampak agar pengerjaan tim tepat sasaran.',
     ],
     engineerView: [
-      'Menyelaraskan definisi input-proses-output tiap modul agar siap diterjemahkan langsung menjadi komponen UI dan endpoint API.',
+      'Menyelaraskan definisi input-proses-output tiap modul (Dashboard Admin, Portal Pengajaran Dosen, dan Beranda Mahasiswa) agar siap diterjemahkan langsung menjadi komponen UI dan endpoint API.',
+      'Mendukung integrasi visualisasi statistik pengumpulan tugas (tepat waktu vs terlambat), pemantauan SKS & tenggat terdekat, serta tautan notifikasi Bot Telegram.',
       'Meminimalkan revisi teknis di tengah pengembangan melalui dokumentasi alur yang terstruktur.',
     ],
     result:
@@ -335,22 +360,34 @@ export const PROJECTS = [
       repoUrl: '',
       gallery: [
         {
-          id: 'simatu-flow',
-          tag: 'FLOWCHART SISTEM',
-          title: 'Alur Kerja Input–Proses–Output SIMATU',
-          caption: 'Rancangan alur sistem manajemen tugas & pengurutan tenggat waktu mahasiswa (live di Vercel).',
-          image: '',
-          fileHint: 'public/projects/simatu-flowchart.png',
+          id: 'simatu-admin',
+          tag: 'DASHBOARD ADMIN',
+          title: 'Portal Administrator & Analitik Sistem',
+          caption:
+            'Ringkasan data akademik terpusat (mahasiswa, dosen, mata kuliah, tugas aktif), grafik ketepatan waktu pengumpulan, serta manajemen sistem.',
+          image: '/projects/admin-simatu.png',
+          fileHint: 'public/projects/admin-simatu.png',
           previewKind: 'simatu-flow',
         },
         {
-          id: 'simatu-matrix',
-          tag: 'PRIORITIZATION MATRIX',
-          title: 'Matriks Prioritas Fitur & Spesifikasi Kebutuhan',
-          caption: 'Pemetaan urgensi dan dampak fitur sebagai acuan pengembangan sistem SIMATU.',
-          image: '',
-          fileHint: 'public/projects/simatu-matrix.png',
+          id: 'simatu-dosen',
+          tag: 'DASHBOARD DOSEN',
+          title: 'Portal Pengajaran & Penilaian Dosen',
+          caption:
+            'Halaman kelola mata kuliah diampu, pembuatan tugas digital, antrean koreksi submission mahasiswa, dan integrasi notifikasi Bot Telegram.',
+          image: '/projects/dosen-simatu.png',
+          fileHint: 'public/projects/dosen-simatu.png',
           previewKind: 'simatu-matrix',
+        },
+        {
+          id: 'simatu-mahasiswa',
+          tag: 'DASHBOARD MAHASISWA',
+          title: 'Beranda Mahasiswa & Pengurutan Tenggat Tugas',
+          caption:
+            'Pemantauan beban SKS, status tugas aktif, daftar tenggat tugas terdekat lengkap dengan status pengumpulan, serta notifikasi Telegram.',
+          image: '/projects/mahasiswa-simatu.png',
+          fileHint: 'public/projects/mahasiswa-simatu.png',
+          previewKind: 'simatu-flow',
         },
       ],
     },
@@ -376,12 +413,12 @@ export const PROJECTS = [
     situation:
       'Dataset mentah pembelajaran mahasiswa dari platform OnTask berbentuk tabel tunggal besar berisi 69 kolom yang rawan redundansi serta anomali insert, update, dan delete.',
     analystView: [
-      'Menganalisis ketergantungan fungsional (functional dependency) di seluruh 69 atribut data pembelajaran mahasiswa.',
-      'Mengelompokkan entitas logis untuk menghilangkan grup berulang, ketergantungan parsial, dan ketergantungan transitif.',
+      'Menganalisis ketergantungan fungsional (functional dependency) di seluruh 69 atribut data pembelajaran mahasiswa pada tabel mentah unf_all_data.',
+      'Mengelompokkan entitas logis (mahasiswa, forum_mingguan, video_mingguan, dan jawaban_ujian) untuk menghilangkan grup berulang, ketergantungan parsial, dan ketergantungan transitif.',
     ],
     engineerView: [
-      'Menerapkan tahapan normalisasi 1NF → 2NF → 3NF secara sistematis.',
-      'Memecah struktur tunggal menjadi 4 tabel relasional terhubung via Primary Key dan Foreign Key yang valid lalu mengimplementasikannya di MySQL.',
+      'Menerapkan tahapan normalisasi 1NF (nf1_forum, nf1_ujian, nf1_video) → 2NF (nf2_mahasiswa, nf2_forum_mingguan, nf2_total_forum, nf2_video_mingguan, nf2_jawaban_ujian, nf2_total_ujian) → 3NF secara sistematis di database db_mahasiswa.',
+      'Memecah struktur tunggal menjadi 4 tabel relasional terhubung via Primary Key dan Foreign Key yang valid, dilengkapi 3 view analitik (v_mahasiswa_lengkap, v_total_forum, v_total_ujian) di phpMyAdmin Designer MySQL.',
     ],
     result:
       'Skema basis data relasional 4 tabel yang bersih, bebas redundansi, menjaga integritas referensial, dan jauh lebih efisien untuk kueri analisis pembelajaran.',
@@ -400,15 +437,6 @@ export const PROJECTS = [
           image: '/projects/ontask-erd-3nf.png',
           fileHint: 'public/projects/ontask-erd-3nf.png',
           previewKind: 'ontask-erd',
-        },
-        {
-          id: 'ontask-sql',
-          tag: 'DDL / QUERY',
-          title: 'Implementasi Fisik Tabel & Integritas di MySQL',
-          caption: 'Definisi DDL, constraint Foreign Key, dan perbandingan efisiensi kueri sebelum vs sesudah.',
-          image: '',
-          fileHint: 'public/projects/ontask-mysql.png',
-          previewKind: 'ontask-sql',
         },
       ],
     },
@@ -434,12 +462,12 @@ export const PROJECTS = [
     situation:
       'Tingginya volume pemberitaan daring terkait tokoh publik memerlukan pemrosesan teks otomatis guna memetakan kecenderungan sentimen secara objektif.',
     analystView: [
-      'Merumuskan skema pelabelan dan target klasifikasi tiga kelas sentimen (Positif, Negatif, Netral) pada korpus berita.',
-      'Mengevaluasi keterbacaan distribusi hasil klasifikasi untuk penarikan kesimpulan tren pemberitaan.',
+      'Merumuskan skema pelabelan dan target klasifikasi tiga kelas sentimen (Positif 119 artikel / 50,6%, Negatif 88 artikel / 37,4%, dan Netral 28 artikel / 11,9%) pada korpus berita.',
+      'Mengevaluasi keterbacaan distribusi hasil klasifikasi, kata dominan (Word Cloud & Top 15 Kata), serta pemetaan kecenderungan sentimen pada sumber berita teratas (detikNews, Kompas.com, CNN Indonesia, Presiden RI, Kompas.tv) untuk penarikan kesimpulan tren pemberitaan.',
     ],
     engineerView: [
       'Menyiapkan pipeline eksperimen Python di Google Colab untuk pengolahan korpus berita.',
-      'Melakukan text preprocessing untuk membersihkan derau (noise), ekstraksi fitur teks, dan pelatihan model klasifikasi Naïve Bayes.',
+      'Melakukan text preprocessing untuk membersihkan derau (noise), ekstraksi fitur teks, dan pelatihan model klasifikasi Naïve Bayes yang dibandingkan dengan SVM (LinearSVC) menggunakan Confusion Matrix, Accuracy (78,7% vs 80,9%), serta F1-Score (78,4% vs 80,7%).',
     ],
     result:
       'Berhasil membangun alur klasifikasi sentimen otomatis yang memetakan distribusi sentimen positif, negatif, dan netral pada kumpulan teks berita.',
@@ -451,21 +479,53 @@ export const PROJECTS = [
       repoUrl: '',
       gallery: [
         {
-          id: 'nb-colab',
-          tag: 'GOOGLE COLAB',
-          title: 'Notebook Eksperimen Preprocessing & Naïve Bayes',
-          caption: 'Tahapan cleaning teks, tokenisasi, vektorisasi fitur, hingga pelatihan model klasifikasi.',
-          image: '',
-          fileHint: 'public/projects/naive-bayes-colab.png',
+          id: 'nb-chart',
+          tag: 'DISTRIBUSI SENTIMEN',
+          title: 'Distribusi Sentimen Berita "Jokowi" (Pie & Bar Chart)',
+          caption:
+            'Visualisasi proporsi dan jumlah artikel per kelas sentimen: Positif 119 artikel (50,6%), Negatif 88 artikel (37,4%), dan Netral 28 artikel (11,9%).',
+          image: '/projects/distribusi-sentimen.png',
+          fileHint: 'public/projects/distribusi-sentimen.png',
+          previewKind: 'nb-chart',
+        },
+        {
+          id: 'nb-wordcloud',
+          tag: 'WORD CLOUD',
+          title: 'Word Cloud per Kategori Sentimen',
+          caption:
+            'Pemetaan kata dominan pada masing-masing kelas sentimen: Positif (119 artikel), Negatif (88 artikel), dan Netral (28 artikel).',
+          image: '/projects/word-cloud-sentimen.png',
+          fileHint: 'public/projects/word-cloud-sentimen.png',
           previewKind: 'nb-colab',
         },
         {
-          id: 'nb-chart',
+          id: 'nb-eval',
           tag: 'EVALUASI MODEL',
-          title: 'Distribusi Kelas Sentimen (Positif / Netral / Negatif)',
-          caption: 'Visualisasi proporsi hasil klasifikasi sentimen pada korpus pemberitaan daring.',
-          image: '',
-          fileHint: 'public/projects/naive-bayes-chart.png',
+          title: 'Evaluasi Model: Naïve Bayes vs SVM (LinearSVC)',
+          caption:
+            'Perbandingan Confusion Matrix serta skor Accuracy & F1-Score: Naïve Bayes (78,7% / 78,4%) vs SVM (80,9% / 80,7%).',
+          image: '/projects/akurasi-perbandingan-model.png',
+          fileHint: 'public/projects/akurasi-perbandingan-model.png',
+          previewKind: 'nb-chart',
+        },
+        {
+          id: 'nb-top-words',
+          tag: 'FREKUENSI KATA',
+          title: 'Top 15 Kata Paling Sering per Sentimen',
+          caption:
+            'Grafik batang horizontal 15 kata dengan frekuensi kemunculan tertinggi pada berita bersentimen Positif, Negatif, dan Netral.',
+          image: '/projects/top-15-kata.png',
+          fileHint: 'public/projects/top-15-kata.png',
+          previewKind: 'nb-chart',
+        },
+        {
+          id: 'nb-sources',
+          tag: 'ANALISIS SUMBER',
+          title: 'Analisis Sumber Berita & Distribusi Sentimen (Top 10 & Top 5)',
+          caption:
+            'Peringkat 10 portal berita terbanyak dalam dataset beserta perbandingan sentimen Negatif, Netral, dan Positif pada 5 sumber teratas.',
+          image: '/projects/sumber-berita.png',
+          fileHint: 'public/projects/sumber-berita.png',
           previewKind: 'nb-chart',
         },
       ],
@@ -492,7 +552,7 @@ export const PROJECTS = [
     situation:
       'Informasi budaya mengenai kebaya perlu dikemas ulang ke format visual digital yang ringkas, terstruktur, dan menarik bagi audiens media sosial.',
     analystView: [
-      'Menyusun kerangka hierarki informasi dan alur cerita antar-slide (storyboarding) agar pesan tersampaikan bertahap.',
+      'Menyusun kerangka hierarki informasi dan alur cerita antar-slide (storyboarding) agar pesan tersampaikan bertahap, mencakup 3 pilar narasi kebaya (Simbol Sejarah, Perempuan, Kebanggaan Indonesia) pada carousel serta 4 langkah pelestarian pada infografis.',
       'Memastikan keterbacaan teks serta keseimbangan antara data edukatif dan daya tarik visual.',
     ],
     engineerView: [
