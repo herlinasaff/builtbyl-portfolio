@@ -31,7 +31,7 @@ export const PROFILE = {
 
 export const HERO_CAT_QUOTES = [
   'Meow! Klik Press Start atau pilih langsung stage di bawah!',
-  'Fun fact: Herlina punya IPK 3,79 & 7 studi kasus nyata :3',
+  'Fun fact: Herlina punya IPK 3,79 & 8 studi kasus nyata :3',
   'Lagi buru-buru? Coba Mode Cepat untuk lihat semua dalam 1 halaman!',
   'Coba ganti tema Siang ☀️ / Malam 🌙 untuk melihat langit berubah!',
 ];
@@ -115,6 +115,7 @@ export const PROJECT_SHORT_STATUS = {
   'ontask-norm': 'Skema 3NF MySQL',
   'naive-bayes-jokowi': 'Model Dievaluasi',
   'visual-kebaya': 'Aset Siap Publikasi',
+  'seo-umkm-jateng': 'Analisis SEO Selesai',
 };
 
 export const PROJECTS = [
@@ -585,6 +586,89 @@ export const PROJECTS = [
           image: '/projects/kebaya-infografis.jpg',
           fileHint: 'public/projects/kebaya-infografis.jpg',
           previewKind: 'kebaya-infografis',
+        },
+      ],
+    },
+  },
+  {
+    id: 'seo-umkm-jateng',
+    emoji: '📈',
+    tag: 'AKADEMIK · SEO & DEMAND ANALYSIS',
+    title: 'Analisis Tren Pencarian & Demand UMKM Jawa Tengah (SEO)',
+    type: 'Proyek Akademik · Okt 2026',
+    role: 'SEO & Market Demand Analyst',
+    categories: ['data'],
+    categoryLabels: ['SEO & Data Analysis'],
+    summary:
+      'Membandingkan tren pencarian 12 bulan di Jawa Tengah untuk keyword produk UMKM (seblak, dimsum, cireng) menggunakan Google Trends, Google Search (SERP), dan Gemini AI untuk menilai peluang pasar serta search intent.',
+    stack: ['Google Trends', 'Google Search (SERP)', 'Gemini AI', 'Search Intent', 'Keyword Research'],
+    stats: [
+      { label: 'Google Trends Demand', val: 92 },
+      { label: 'SERP & Search Intent', val: 90 },
+      { label: 'AI Cross-Validation', val: 88 },
+    ],
+    status: 'Laporan Analisis & Presentasi Selesai',
+    situation:
+      'Pelaku UMKM kuliner perlu menentukan produk dan kata kunci promosi yang paling potensial di Jawa Tengah (termasuk pengamatan wilayah Purbalingga) berdasarkan minat pencarian nyata dan maksud pencarian pengguna.',
+    analystView: [
+      'Menetapkan cakupan analisis utama pada Jawa Tengah (12 bulan terakhir, Penelusuran Web, semua kategori) karena penyempitan langsung ke tingkat kabupaten seperti Purbalingga tidak selalu menyediakan data yang cukup pada beberapa keyword, sambil tetap mengamati rincian kota yang tersedia.',
+      'Membandingkan posisi minat pencarian relatif di Google Trends: Seblak menempati posisi tertinggi dan paling stabil, Dimsum di posisi kedua (fluktuatif), dan Cireng terendah sebagai ceruk pasar (niche).',
+      'Mengidentifikasi search intent dari Google Search (SERP, Tempat Terdekat, People Also Ask, dan Penelusuran Terkait): ketiganya memiliki pola multi-intent (Informasional + Lokal + Komersial) dengan fokus berbeda pada resep, produk frozen, harga, dan lokasi terdekat.',
+      'Melakukan validasi silang hasil Google Search dan Google Trends menggunakan Gemini AI serta mendokumentasikan keterbatasan analisis (skala minat relatif vs volume absolut).',
+    ],
+    engineerView: [
+      'Menjalankan komparasi multi-keyword (dimsum, seblak, cireng) pada Google Trends untuk mengekstrak grafik minat seiring waktu, breakdown per kota (Grabag, Purbalingga, Bawen, Karanganyar, Magelang), serta kueri terkait yang meningkat pesat.',
+      'Melakukan observasi SERP Google Search terlokalisasi (Cipawon, Purbalingga) untuk memetakan fitur hasil pencarian seperti Local Pack (Tempat), Knowledge Panel, Video Singkat, People Also Ask, serta kata kunci turunan.',
+      'Menyusun tabel perbandingan tri-metode (Google Trends, Google Search, dan Gemini AI) untuk merumuskan rekomendasi keyword promosi UMKM.',
+    ],
+    result:
+      'Menghasilkan laporan analisis SEO dan panduan presentasi yang menunjukkan keselarasan antar-alat: Seblak unggul dalam stabilitas minat relatif, sedangkan Dimsum dan Cireng memiliki peluang kuat pada keyword turunan resep, frozen, dan pencarian lokal terdekat.',
+    deliverables: {
+      demoTitle: 'Ringkasan Analisis SEO: Seblak, Dimsum & Cireng',
+      demoSubtitle:
+        'Eksplorasi bukti tangkapan layar Google Trends Jawa Tengah dan SERP Google Search untuk ketiga keyword UMKM.',
+      liveUrl: '',
+      repoUrl: '',
+      gallery: [
+        {
+          id: 'seo-google-trends',
+          tag: 'GOOGLE TRENDS',
+          title: 'Perbandingan Minat Pencarian 12 Bulan (Jawa Tengah)',
+          caption:
+            'Grafik perbandingan minat relatif Dimsum, Seblak, dan Cireng selama 12 bulan di Jawa Tengah beserta rincian kota (termasuk Purbalingga) dan kueri terkait yang meningkat.',
+          image: '/projects/google-trends.png',
+          fileHint: 'public/projects/google-trends.png',
+          previewKind: 'nb-chart',
+        },
+        {
+          id: 'seo-seblak-serp',
+          tag: 'SERP · SEBLAK',
+          title: 'Hasil Pencarian Google Search: Keyword "Seblak"',
+          caption:
+            'Menampilkan Local Pack (Seblak Warung Simbul, Prasmanan Mama Veni, Sultan\'09), People Also Ask, resep & artikel kesehatan/asal-usul, serta pencarian terkait.',
+          image: '/projects/seblak-browser.png',
+          fileHint: 'public/projects/seblak-browser.png',
+          previewKind: 'nb-colab',
+        },
+        {
+          id: 'seo-dimsum-serp',
+          tag: 'SERP · DIMSUM',
+          title: 'Hasil Pencarian Google Search: Keyword "Dimsum"',
+          caption:
+            'Menampilkan video resep, Local Pack (Dimsum Narawi, Juragan Dimsum), People Also Ask, produk e-commerce (Shopee), serta kueri terkait (Dimsum Mentai, Harga, Resep, Goreng).',
+          image: '/projects/dimsum-browser.png',
+          fileHint: 'public/projects/dimsum-browser.png',
+          previewKind: 'nb-colab',
+        },
+        {
+          id: 'seo-cireng-serp',
+          tag: 'SERP · CIRENG',
+          title: 'Hasil Pencarian Google Search: Keyword "Cireng"',
+          caption:
+            'Dominasi intent informasional & ide usaha (resep Cookpad, YouTube, Video Singkat), People Also Ask, serta pencarian terkait (Cireng Isi, Frozen, Kuah, Terdekat).',
+          image: '/projects/cireng-browser.png',
+          fileHint: 'public/projects/cireng-browser.png',
+          previewKind: 'nb-colab',
         },
       ],
     },

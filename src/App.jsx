@@ -1103,7 +1103,7 @@ function ProyekSection({
 
       {/* Interactive 3D Tilt RPG Project Loadout Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {sortedProjects.map((proj, listIdx) => {
+        {sortedProjects.map((proj) => {
           const selected = selectedProjectObj?.id === proj.id;
           const isHovered = hoveredProjectId === proj.id;
           const activeTilt = projectCardTilt.id === proj.id ? projectCardTilt : null;
@@ -2905,6 +2905,8 @@ export default function App() {
         return;
       }
       if (screen !== 'world') {
+        setMissionId('all');
+        setProjectFilter('all');
         setScreen('world');
         setActiveStageId(stageId);
         setVisitedStages((prev) => (prev.includes(stageId) ? prev : [...prev, stageId]));
@@ -3407,7 +3409,14 @@ export default function App() {
               type="button"
               onClick={() => {
                 playSfx('chime');
-                setFastMode((f) => !f);
+                setFastMode((f) => {
+                  const next = !f;
+                  if (next) {
+                    setMissionId('all');
+                    setProjectFilter('all');
+                  }
+                  return next;
+                });
               }}
               className="ghost text-xs sm:text-sm font-semibold"
               style={{
@@ -3671,6 +3680,8 @@ export default function App() {
                     type="button"
                     onClick={() => {
                       playSfx('chime');
+                      setMissionId('all');
+                      setProjectFilter('all');
                       setFastMode(true);
                     }}
                     className="ghost text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5"
