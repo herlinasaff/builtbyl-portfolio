@@ -79,8 +79,8 @@ export const MISSIONS = [
     emoji: '⚡',
     title: 'All-Rounder · Semua Proyek',
     tag: 'LENGKAP · SELURUH PERAN & PROYEK',
-    desc: 'Menampilkan seluruh 7 rekam jejak proyek, keahlian, dan sertifikat tanpa penyaringan khusus untuk evaluasi menyeluruh.',
-    signatureTools: ['7 Studi Kasus', 'Fullstack + Analyst', 'Data + Visual'],
+    desc: 'Menampilkan seluruh 8 rekam jejak proyek, keahlian, dan sertifikat tanpa penyaringan khusus untuk evaluasi menyeluruh.',
+    signatureTools: ['8 Studi Kasus', 'Fullstack + Analyst', 'Data + Visual'],
     stats: [
       { label: 'Fullstack & Analyst', val: 93 },
       { label: 'Database & NLP', val: 89 },
@@ -95,7 +95,7 @@ export const MISSIONS = [
 
 export const STAGES = [
   { id: 'tentang', label: 'Tentang', icon: '👾', sub: 'STAGE 01 // BASECAMP · PROFIL & AKADEMIK' },
-  { id: 'proyek', label: 'Proyek', icon: '🕹️', sub: 'STAGE 02 // BOSS STAGE · 7 STUDI KASUS NYATA' },
+  { id: 'proyek', label: 'Proyek', icon: '🕹️', sub: 'STAGE 02 // BOSS STAGE · 8 STUDI KASUS NYATA' },
   { id: 'skill', label: 'Skill', icon: '⚡', sub: 'STAGE 03 // SKILL TREE · MATRIKS KOMPETENSI' },
   { id: 'sertifikat', label: 'Sertifikat', icon: '🏆', sub: 'STAGE 04 // TROPHY ROOM · KREDENSIAL' },
   { id: 'kontak', label: 'Kontak', icon: '📡', sub: 'STAGE 05 // COMMS TOWER · TAUTAN & HUBUNGI' },
